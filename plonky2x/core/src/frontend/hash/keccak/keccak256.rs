@@ -51,7 +51,7 @@ impl<L: PlonkParameters<D>, const D: usize> SimpleGenerator<L::Field, D>
         &self,
         witness: &PartitionWitness<L::Field>,
         out_buffer: &mut GeneratedValues<L::Field>,
-    ) {
+    ) -> Result<(), anyhow::Error> {
         let mut length = self.input.len();
         if let Some(length_variable) = self.length {
             length = length_variable.get(witness).to_canonical_u64() as usize;
@@ -59,6 +59,7 @@ impl<L: PlonkParameters<D>, const D: usize> SimpleGenerator<L::Field, D>
         let input: Vec<u8> = self.input.iter().map(|x| x.get(witness)).collect();
         let result = keccak256(&input[..length]);
         self.output.set(out_buffer, H256::from_slice(&result[..]));
+        Ok(())
     }
 
     #[allow(unused_variables)]

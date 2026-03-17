@@ -40,7 +40,7 @@ impl<L: PlonkParameters<D>, const D: usize> SimpleGenerator<L::Field, D>
         &self,
         witness: &PartitionWitness<L::Field>,
         out_buffer: &mut GeneratedValues<L::Field>,
-    ) {
+    ) -> Result<(), anyhow::Error> {
         let a_offset = self.a_offset.get(witness).to_canonical_u64() as usize;
         let b_offset = self.b_offset.get(witness).to_canonical_u64() as usize;
         let len = self.len.get(witness).to_canonical_u64() as usize;
@@ -51,6 +51,7 @@ impl<L: PlonkParameters<D>, const D: usize> SimpleGenerator<L::Field, D>
                 panic!("SubarrayEqualGenerator failed at index {}", i);
             }
         }
+        Ok(())
     }
 
     #[allow(unused_variables)]

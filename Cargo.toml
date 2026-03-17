@@ -12,7 +12,7 @@ incremental = true
 opt-level = 3
 
 [patch.'https://github.com/0xPolygonZero/plonky2.git']
-plonky2 = { git = "https://github.com/QEDProtocol/plonky2-hwa", rev = "6a8ca008da97890b67a84f64784cfbc488b5238d" }
+plonky2 = { git = "https://github.com/PsyProtocol/plonky2-hwa", rev = "1dfe6112c3eca3668c15820755371a8a3e75f934", features = ["ts-rs"]}
 
 [patch.'https://github.com/succinctlabs/starkyx.git']
-starkyx = { git = "https://github.com/QEDProtocol/starkyx", rev = "a53ea1060c6256a8a26820e43fbe8d75233e8b29" }
+starkyx = { git = "https://github.com/logere/starkyx", rev = "a99c9b1c52464c991107a911b1e89da1d11491f3" }

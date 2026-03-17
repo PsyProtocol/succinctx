@@ -141,7 +141,7 @@ impl<L: PlonkParameters<D>, const D: usize> SimpleGenerator<L::Field, D>
         &self,
         witness: &PartitionWitness<L::Field>,
         out_buffer: &mut GeneratedValues<L::Field>,
-    ) {
+    ) -> Result<(), anyhow::Error> {
         let block_root = self.block_root.get(witness);
         let result = match &self.input {
             BeaconBalanceInput::IndexConst(idx) => self
@@ -177,6 +177,7 @@ impl<L: PlonkParameters<D>, const D: usize> SimpleGenerator<L::Field, D>
             out_buffer,
             result.gindex.to_string().parse::<u64>().unwrap(),
         );
+        Ok(())
     }
 
     #[allow(unused_variables)]

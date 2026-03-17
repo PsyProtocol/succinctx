@@ -171,7 +171,7 @@ impl<L: PlonkParameters<D>, V: CircuitVariable, const D: usize> SimpleGenerator<
         &self,
         witness: &PartitionWitness<L::Field>,
         _out_buffer: &mut GeneratedValues<L::Field>,
-    ) {
+    ) -> Result<(), anyhow::Error> {
         let values: Vec<V::ValueType<L::Field>> =
             self.variables.iter().map(|x| x.get(witness)).collect();
         let formatted_log = if values.len() == 1 {
@@ -180,6 +180,7 @@ impl<L: PlonkParameters<D>, V: CircuitVariable, const D: usize> SimpleGenerator<
             format!("[Watch] {}: {:?}", self.log, values)
         };
         log!(self.log_level, "{}", formatted_log);
+        Ok(())
     }
 }
 

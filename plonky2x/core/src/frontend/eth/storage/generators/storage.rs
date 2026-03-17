@@ -116,7 +116,7 @@ impl<L: PlonkParameters<D>, const D: usize> SimpleGenerator<L::Field, D>
         &self,
         witness: &PartitionWitness<L::Field>,
         buffer: &mut GeneratedValues<L::Field>,
-    ) {
+    ) -> Result<(), anyhow::Error> {
         let address = self.address.get(witness);
         let location = self.storage_key.get(witness);
         let block_hash = self.block_hash.get(witness);
@@ -135,6 +135,7 @@ impl<L: PlonkParameters<D>, const D: usize> SimpleGenerator<L::Field, D>
         });
         let value = u256_to_h256_be(result.storage_proof[0].value);
         self.value.set(buffer, value);
+        Ok(())
     }
 
     #[allow(unused_variables)]
@@ -230,12 +231,13 @@ impl<L: PlonkParameters<D>, const D: usize> SimpleGenerator<L::Field, D>
         &self,
         witness: &PartitionWitness<L::Field>,
         buffer: &mut GeneratedValues<L::Field>,
-    ) {
+    ) -> Result<(), anyhow::Error> {
         let mapping_location = self.mapping_location.get(witness);
         let map_key = self.map_key.get(witness);
 
         let location = get_map_storage_location(mapping_location.as_u128(), map_key);
         self.value.set(buffer, location);
+        Ok(())
     }
 
     #[allow(unused_variables)]
@@ -322,7 +324,7 @@ impl<L: PlonkParameters<D>, const D: usize> SimpleGenerator<L::Field, D> for Eth
         &self,
         witness: &PartitionWitness<L::Field>,
         buffer: &mut GeneratedValues<L::Field>,
-    ) {
+    ) -> Result<(), anyhow::Error> {
         let transaction_hash = self.transaction_hash.get(witness);
         // block_hash is unused
         let _block_hash = self.block_hash.get(witness);
@@ -347,6 +349,7 @@ impl<L: PlonkParameters<D>, const D: usize> SimpleGenerator<L::Field, D> for Eth
             data_hash: ethers::types::H256::from_slice(sha2::Sha256::digest(&log.data).as_ref()),
         };
         self.value.set(buffer, value);
+        Ok(())
     }
 
     #[allow(unused_variables)]

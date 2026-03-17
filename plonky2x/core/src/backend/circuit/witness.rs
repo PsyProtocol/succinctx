@@ -137,7 +137,7 @@ fn fill_witness_values<'a, L: PlonkParameters<D>, const D: usize>(
     );
 
     for (t, v) in inputs.target_values.into_iter() {
-        witness.set_target(t, v);
+        witness.set_target(t, v)?;
     }
 
     // Keep running generators until we fail to make progress.
@@ -178,7 +178,7 @@ fn fill_witness_values<'a, L: PlonkParameters<D>, const D: usize>(
             let new_target_reps = buffer
                 .target_values
                 .drain(..)
-                .flat_map(|(t, v)| witness.set_target_returning_rep(t, v));
+                .flat_map(|(t, v)| witness.set_target_returning_rep(t, v).into_iter().flatten());
 
             // Enqueue unfinished generators that were watching one of the newly populated targets.
             for watch in new_target_reps {

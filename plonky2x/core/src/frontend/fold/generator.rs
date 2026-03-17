@@ -155,7 +155,7 @@ where
         &self,
         witness: &PartitionWitness<L::Field>,
         out_buffer: &mut GeneratedValues<L::Field>,
-    ) {
+    ) -> Result<(), anyhow::Error> {
         let gate_serializer = DefaultSerializer::gate_registry::<L, D>();
         let generator_serializer = DefaultSerializer::generator_registry::<L, D>();
         let circuit_path = format!("./build/{}.circuit", self.circuit_id);
@@ -205,7 +205,8 @@ where
             i += 1;
         }
 
-        out_buffer.set_proof_with_pis_target(&self.proof, &last_result.unwrap().0);
+        out_buffer.set_proof_with_pis_target(&self.proof, &last_result.unwrap().0)?;
+        Ok(())
     }
 
     fn serialize(&self, dst: &mut Vec<u8>, _: &CommonCircuitData<L::Field, D>) -> IoResult<()> {

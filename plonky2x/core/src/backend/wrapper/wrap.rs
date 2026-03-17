@@ -104,7 +104,8 @@ where
         // Write input_hash, output_hash to public_inputs. In the gnark-plonky2-verifier, these
         // 64 bytes get summed to 2 field elements that correspond to the input_hash and output_hash
         // respectively as public inputs.
-        circuit_proof_target.public_inputs
+        circuit_proof_target
+            .public_inputs
             .clone()
             .into_iter()
             .for_each(|v| {
@@ -179,8 +180,8 @@ where
         pw.set_verifier_data_target(
             &self.circuit_verifier_target,
             &self.circuit.data.verifier_only,
-        );
-        pw.set_proof_with_pis_target(&self.circuit_proof_target, inner_proof);
+        )?;
+        pw.set_proof_with_pis_target(&self.circuit_proof_target, inner_proof)?;
 
         let (hash_proof, _) = self.hash_circuit.prove_with_partial_witness(pw);
         self.hash_circuit.data.verify(hash_proof.clone())?;
@@ -190,8 +191,8 @@ where
         pw.set_verifier_data_target(
             &self.hash_verifier_target,
             &self.hash_circuit.data.verifier_only,
-        );
-        pw.set_proof_with_pis_target(&self.hash_proof_target, &hash_proof);
+        )?;
+        pw.set_proof_with_pis_target(&self.hash_proof_target, &hash_proof)?;
 
         let recursive_proof = self.recursive_circuit.data.prove(pw)?;
         self.recursive_circuit
@@ -203,8 +204,8 @@ where
         pw.set_verifier_data_target(
             &self.verifier_target,
             &self.recursive_circuit.data.verifier_only,
-        );
-        pw.set_proof_with_pis_target(&self.proof_target, &recursive_proof);
+        )?;
+        pw.set_proof_with_pis_target(&self.proof_target, &recursive_proof)?;
 
         let proof = self.wrapper_circuit.data.prove(pw)?;
         self.wrapper_circuit.data.verify(proof.clone())?;

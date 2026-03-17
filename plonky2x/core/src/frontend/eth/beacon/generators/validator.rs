@@ -124,7 +124,7 @@ impl<L: PlonkParameters<D>, const D: usize> SimpleGenerator<L::Field, D>
         &self,
         witness: &PartitionWitness<L::Field>,
         out_buffer: &mut GeneratedValues<L::Field>,
-    ) {
+    ) -> Result<(), anyhow::Error> {
         let block_root = self.block_root.get(witness);
         let result = match &self.input {
             BeaconValidatorGeneratorInput::IndexConst(idx) => self
@@ -149,6 +149,7 @@ impl<L: PlonkParameters<D>, const D: usize> SimpleGenerator<L::Field, D>
         for i in 0..DEPTH {
             self.proof[i].set(out_buffer, bytes32!(result.proof[i]));
         }
+        Ok(())
     }
 
     #[allow(unused_variables)]

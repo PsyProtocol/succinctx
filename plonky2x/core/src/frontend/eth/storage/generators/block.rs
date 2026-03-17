@@ -61,7 +61,7 @@ impl<L: PlonkParameters<D>, const D: usize> SimpleGenerator<L::Field, D>
         &self,
         witness: &PartitionWitness<L::Field>,
         buffer: &mut GeneratedValues<L::Field>,
-    ) {
+    ) -> Result<(), anyhow::Error> {
         let block_hash = self.block_hash.get(witness);
         let provider = get_provider(self.chain_id);
         let rt = Runtime::new().expect("failed to create tokio runtime");
@@ -90,6 +90,7 @@ impl<L: PlonkParameters<D>, const D: usize> SimpleGenerator<L::Field, D>
             // extra: result.extra_data,
         };
         self.value.set(buffer, value);
+        Ok(())
     }
 
     #[allow(unused_variables)]

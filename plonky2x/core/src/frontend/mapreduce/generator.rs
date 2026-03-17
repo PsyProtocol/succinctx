@@ -87,7 +87,7 @@ where
         &self,
         witness: &PartitionWitness<L::Field>,
         out_buffer: &mut GeneratedValues<L::Field>,
-    ) {
+    ) -> Result<(), anyhow::Error> {
         // Create the prover and the async runtime.
         let prover = EnvProver::new();
 
@@ -147,7 +147,8 @@ where
 
         // Set the proof target with the final proof.
         let (proofs, _) = outputs.materialize().unwrap();
-        out_buffer.set_proof_with_pis_target(&self.proof, &proofs[0]);
+        out_buffer.set_proof_with_pis_target(&self.proof, &proofs[0])?;
+        Ok(())
     }
 
     fn serialize(&self, dst: &mut Vec<u8>, _: &CommonCircuitData<L::Field, D>) -> IoResult<()> {
@@ -298,7 +299,7 @@ where
         &self,
         witness: &PartitionWitness<L::Field>,
         out_buffer: &mut GeneratedValues<L::Field>,
-    ) {
+    ) -> Result<(), anyhow::Error> {
         // Create the prover and the async runtime.
         let prover = EnvProver::new();
 
@@ -358,7 +359,8 @@ where
 
         // Set the proof target with the final proof.
         let (proofs, _) = outputs.materialize().unwrap();
-        out_buffer.set_proof_with_pis_target(&self.proof, &proofs[0]);
+        out_buffer.set_proof_with_pis_target(&self.proof, &proofs[0])?;
+        Ok(())
     }
 
     fn serialize(&self, dst: &mut Vec<u8>, _: &CommonCircuitData<L::Field, D>) -> IoResult<()> {
