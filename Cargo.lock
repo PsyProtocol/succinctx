@@ -3995,7 +3995,7 @@ dependencies = [
 [[package]]
 name = "starkyx"
 version = "0.1.0"
-source = "git+https://github.com/logere/starkyx?rev=a99c9b1c52464c991107a911b1e89da1d11491f3#a99c9b1c52464c991107a911b1e89da1d11491f3"
+source = "git+https://github.com/PsyProtocol/starkyx?rev=a99c9b1c52464c991107a911b1e89da1d11491f3#a99c9b1c52464c991107a911b1e89da1d11491f3"
 dependencies = [
  "anyhow",
  "bincode",

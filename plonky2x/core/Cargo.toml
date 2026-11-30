@@ -15,7 +15,7 @@ timing = ["plonky2/timing"]
 [dependencies]
 plonky2 = { git = "https://github.com/PsyProtocol/plonky2-hwa", rev = "1dfe6112c3eca3668c15820755371a8a3e75f934", features = ["ts-rs"]}
 plonky2x-derive = { path = "../derive" }
-starkyx = { git = "https://github.com/logere/starkyx", rev = "a99c9b1c52464c991107a911b1e89da1d11491f3" }
+starkyx = { git = "https://github.com/PsyProtocol/starkyx", rev = "a99c9b1c52464c991107a911b1e89da1d11491f3" }
 
 anyhow = "1.0.75"
 array-macro = "2.1.5"
