@@ -29,7 +29,9 @@ digest = "0.10.7"
 dotenv = "0.15.0"
 ed25519-dalek = { version = "2.0.0", features = ["rand_core"] }
 env_logger = "0.10.0"
-ethers = "2.0.10"
+# Keep HTTPS on the provider without enabling the optional Solidity toolchain.
+ethers = { version = "2.0.14", default-features = false, features = ["abigen"] }
+ethers-providers = { version = "2.0.14", default-features = false, features = ["openssl"] }
 ff = { package = "ff", version = "0.13", features = ["derive"] }
 futures = "0.3.28"
 hex = "0.4.3"
